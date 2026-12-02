@@ -20,3 +20,13 @@ orders_poc_2:
       schema: orders_poc_2_ci
       token: "{{ env_var('DBT_ENV_SECRET_DATABRICKS_TOKEN') }}"
       threads: 2
+
+    # The post-merge build publishes the full-data views in a dedicated schema.
+    demo:
+      type: databricks
+      host: "{{ env_var('DATABRICKS_HOST') }}"
+      http_path: "{{ env_var('DATABRICKS_HTTP_PATH') }}"
+      catalog: workspace
+      schema: orders_poc_2_demo
+      token: "{{ env_var('DBT_ENV_SECRET_DATABRICKS_TOKEN') }}"
+      threads: 2

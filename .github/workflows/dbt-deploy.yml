@@ -1,0 +1,37 @@
+name: dbt Post-Merge Build
+
+# A merge updates main and triggers the full-data build.
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+# Serialize writes to the shared deployment schema.
+concurrency:
+  group: orders-poc-2-dbt-demo
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Build and validate the full orders dataset
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Install dbt and the Databricks adapter
+        run: python -m pip install "dbt-core==1.12.6" "dbt-databricks==1.13.0"
+      - name: Build and test reporting views
+        env:
+          DATABRICKS_HOST: ${{ vars.DATABRICKS_HOST }}
+          DATABRICKS_HTTP_PATH: ${{ vars.DATABRICKS_HTTP_PATH }}
+          DBT_ENV_SECRET_DATABRICKS_TOKEN: ${{ secrets.DBT_ENV_SECRET_DATABRICKS_TOKEN }}
+        # Select staging and its descendants using the full Databricks source.
+        run: |
+          dbt build --profiles-dir . --target demo --select 'stg_orders+' --vars 'use_orders_seed: false'

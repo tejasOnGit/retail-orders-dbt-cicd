@@ -1,0 +1,8 @@
+# Project settings for the orders CI/CD exercise.
+name: orders_poc_2
+version: '1.0.0'
+config-version: 2
+profile: orders_poc_2
+model-paths: ["models"]
+seed-paths: ["seeds"]
+clean-targets: ["target", "dbt_packages"]

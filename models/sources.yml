@@ -1,0 +1,9 @@
+version: 2
+
+sources:
+  - name: retail_demo
+    database: workspace
+    schema: default
+    tables:
+      - name: orders_full
+        description: Validated synthetic orders from four retail batches.

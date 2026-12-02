@@ -1,0 +1,12 @@
+version: 2
+
+models:
+  - name: stg_orders
+    description: Orders with standardised column types and status values.
+    columns:
+      - name: order_id
+        description: Unique identifier for an order.
+        # Fail the build if an order is missing its ID or appears more than once.
+        data_tests:
+          - not_null
+          - unique

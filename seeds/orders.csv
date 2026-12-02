@@ -299,4 +299,3 @@ order_id,order_date,region,channel,order_status,amount_usd
 298,2026-01-28,East,web,paid,23.81
 299,2026-01-29,East,web,paid,25.54
 300,2026-01-30,South,web,paid,27.27
-1,2026-01-01,North,web,cancelled,5.00

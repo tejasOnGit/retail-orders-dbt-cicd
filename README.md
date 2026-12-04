@@ -8,7 +8,7 @@ A proof of concept for retail order analytics on Databricks, using dbt and GitHu
 
 ## Demo walkthrough
 
-1. Open the duplicate-order PR. The first run loaded 301 rows, flagged one duplicate ID, and skipped the reporting model and reconciliation test. The rerun after the revert loaded 300 rows and finished with `PASS=6 ERROR=0 SKIP=0`. [PR #1 and check history](https://github.com/tejasOnGit/retail-orders-dbt-cicd/pull/1)
+1. Open the duplicate-order PR. The first run loaded 301 rows, flagged one duplicate ID, and skipped the reporting model and reconciliation test. Pushing the revert triggered a new CI run on the same PR and loaded 300 rows and finished with `PASS=6 ERROR=0 SKIP=0`. [PR #1 and check history](https://github.com/tejasOnGit/retail-orders-dbt-cicd/pull/1)
 2. Show the deployment PR and its merge into `main` at commit `732c365`. In **dbt Post-Merge Build #1**, open **Build and test reporting views**. The log shows two views built and four tests passed, including `full_orders_baseline`. [PR #2](https://github.com/tejasOnGit/retail-orders-dbt-cicd/pull/2) · [Deployment workflow history](https://github.com/tejasOnGit/retail-orders-dbt-cicd/actions/workflows/dbt-deploy.yml)
 
 | Full-data metric | Verified result |
